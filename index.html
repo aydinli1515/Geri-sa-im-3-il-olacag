@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Scary Countdown</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+  body { background-color: #000; color: #ff0000; font-family: 'Creepster', cursive; text-align: center; display: flex; flex-direction: column; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+  h1 { font-size: 2.5rem; color: #ff4444; text-shadow: 0 0 10px #ff0000,0 0 20px #ff4444,0 0 30px #ff8888; margin-bottom: 30px; animation: flicker 1s infinite; }
+  #timer { font-size: 2rem; text-shadow:0 0 5px #ff0000,0 0 10px #ff4444; animation: shake 0.5s infinite; }
+  @keyframes flicker { 0%,19%,21%,23%,25%,54%,56%,100%{opacity:1;}20%,22%,24%,55%{opacity:0.3;} }
+  @keyframes shake {0%{transform:translate(1px,1px);}10%{transform:translate(-1px,-2px);}20%{transform:translate(-3px,0px);}30%{transform:translate(3px,2px);}40%{transform:translate(1px,-1px);}50%{transform:translate(-1px,2px);}60%{transform:translate(-3px,1px);}70%{transform:translate(3px,1px);}80%{transform:translate(-1px,-1px);}90%{transform:translate(1px,2px);}100%{transform:translate(1px,-2px);}}
+</style>
+</head>
+<body>
+<h1>New good life Aydinli</h1>
+<p id="timer"></p>
+<script>
+const endDate = new Date("2028-11-28T00:00:00").getTime();
+let prevSeconds, prevMinutes, prevHours, prevDays, prevMonths, prevYears;
+function updateTimer() {
+  const now = new Date();
+  let distance = endDate - now.getTime();
+  if(distance<0) distance=0;
+  const years=Math.floor(distance/(1000*60*60*24*365));
+  const months=Math.floor((distance%(1000*60*60*24*365))/(1000*60*60*24*30));
+  const days=Math.floor((distance%(1000*60*60*24*30))/(1000*60*60*24));
+  const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+  const seconds=Math.floor((distance%(1000*60))/1000);
+  document.getElementById("timer").innerHTML=`${years} il ${months} ay ${days} gün ${hours} saat ${minutes} dəq ${seconds} san`;
+  if("vibrate" in navigator){
+    if(prevSeconds!==undefined && seconds!==prevSeconds) navigator.vibrate([50]);
+    if(prevMinutes!==undefined && minutes!==prevMinutes) navigator.vibrate([100,50,100]);
+    if(prevHours!==undefined && hours!==prevHours) navigator.vibrate([150,50,150,50]);
+    if(prevDays!==undefined && days!==prevDays) navigator.vibrate([200,100,200,100,200]);
+    if(prevMonths!==undefined && months!==prevMonths) navigator.vibrate([250,50,250,50,250,50]);
+    if(prevYears!==undefined && years!==prevYears) navigator.vibrate([300,100,300,100,300,100,300]);
+  }
+  prevSeconds=seconds; prevMinutes=minutes; prevHours=hours; prevDays=days; prevMonths=months; prevYears=years;
+}
+setInterval(updateTimer,1000); updateTimer();
+</script>
+</body>
+</html>
